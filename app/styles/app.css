@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/*
+ * The sand at the bottom of the waves. iPhone Safari uses this color for the
+ * area around its address bar at the bottom, so it matches the page. The top
+ * bar is colored by the fixed strip in app/templates/application.gts.
+ */
+html {
+  background-color: #dae0c4;
+}

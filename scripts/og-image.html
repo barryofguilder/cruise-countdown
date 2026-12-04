@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png, the link preview image (Apple Messages,
+  Slack and others show it when someone shares the link). It copies the
+  page's look using Tailwind's color values.
+
+  It's a static image, so it shows the date instead of a live countdown.
+
+  To regenerate it after changing this file, from the project folder:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless=new --hide-scrollbars --window-size=1200,630 \
+      --screenshot=public/og-image.png "file://$PWD/scripts/og-image.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 60px;
+        box-sizing: border-box;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        text-align: center;
+
+        /* cyan-600, teal-700, blue-900 */
+        background: linear-gradient(
+          to bottom,
+          oklch(60.9% 0.126 221.723),
+          oklch(51.1% 0.096 186.391),
+          oklch(37.9% 0.146 265.522)
+        );
+      }
+
+      .sun-glow {
+        position: absolute;
+        top: -140px;
+        right: -120px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+
+        /* amber-300 at 60% */
+        background: oklch(87.9% 0.169 91.605 / 60%);
+        filter: blur(64px);
+      }
+
+      .emoji {
+        position: relative;
+        font-size: 96px;
+        line-height: 1;
+      }
+
+      h1 {
+        position: relative;
+        margin: 28px 0 0;
+        font-size: 92px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+
+        /* amber-200 */
+        color: oklch(92.4% 0.12 95.746);
+        text-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+      }
+
+      p {
+        position: relative;
+        margin: 28px 0 0;
+        font-size: 40px;
+        color: white;
+      }
+
+      p strong {
+        font-weight: 700;
+      }
+
+      svg {
+        position: absolute;
+        inset: auto 0 0;
+        width: 100%;
+        height: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sun-glow"></div>
+    <div class="emoji">🌴☀️</div>
+    <h1>Cruise 2027 Countdown</h1>
+    <p>We leave <strong>Friday, June 11, 2027</strong></p>
+
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <!-- cyan-300, teal-200 and amber-100, like the page -->
+      <path
+        fill="oklch(86.5% 0.127 207.078 / 30%)"
+        d="M0,64 C240,128 480,0 720,48 C960,96 1200,16 1440,64 L1440,160 L0,160 Z"
+      />
+      <path
+        fill="oklch(91% 0.096 180.426 / 30%)"
+        d="M0,112 C240,64 480,144 720,104 C960,64 1200,136 1440,96 L1440,160 L0,160 Z"
+      />
+      <path
+        fill="oklch(96.2% 0.059 95.617 / 80%)"
+        d="M0,144 C360,120 720,160 1080,136 C1260,124 1380,140 1440,136 L1440,160 L0,160 Z"
+      />
+    </svg>
+  </body>
+</html>
