@@ -8,3 +8,12 @@
 html {
   background-color: #dae0c4;
 }
+
+/*
+ * The page always fits the screen, so stop phones from bouncing it when
+ * someone drags.
+ */
+html,
+body {
+  overscroll-behavior: none;
+}

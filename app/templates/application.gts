@@ -6,7 +6,7 @@ import { CRUISE } from 'cruise-countdown/config/cruise';
   {{pageTitle CRUISE.title}}
 
   <main
-    class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-linear-to-b from-cyan-600 via-teal-700 to-blue-900 px-4 pt-12 pb-40 text-center"
+    class="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-linear-to-b from-cyan-600 via-teal-700 to-blue-900 px-4 pt-12 pb-40 text-center"
   >
     {{!
       Colors iPhone Safari's status bar area to match the top of the page.
