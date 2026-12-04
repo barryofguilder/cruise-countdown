@@ -89,9 +89,13 @@
     "vite": "^8.3.6"
   },
   "engines": {
-    "node": ">= 20.19.0"
+    "node": "24.22.2"
   },
   "ember": {
     "edition": "octane"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "volta": {
+    "node": "24.22.2"
   }
 }
