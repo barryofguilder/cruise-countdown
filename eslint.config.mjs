@@ -99,6 +99,17 @@ export default defineConfig([
     },
   },
   /**
+   * The service worker template. See lib/vite-plugin-offline.mjs.
+   */
+  {
+    files: ['lib/service-worker.js'],
+    languageOptions: {
+      globals: {
+        ...globals.serviceworker,
+      },
+    },
+  },
+  /**
    * CJS node files
    */
   {

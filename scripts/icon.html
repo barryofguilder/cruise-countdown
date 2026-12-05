@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  Source for the app icons in public/. It copies the page's look using
+  Tailwind's color values, with the cruise ship emoji in front. The emoji
+  comes from the Mac's emoji font, so make them on a Mac.
+
+  Add ?size= for the size in pixels. Add &maskable for Android's maskable
+  icon, which moves the ship toward the middle, because Android trims the
+  edges into a circle or other shape.
+
+  To regenerate them after changing this file, from the project folder:
+
+    while read name size extra; do
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+        --headless=new --hide-scrollbars --window-size=$size,$size \
+        --screenshot=public/$name.png \
+        "file://$PWD/scripts/icon.html?size=$size$extra"
+    done <<'END'
+    apple-touch-icon 180
+    icon-192 192
+    icon-512 512
+    maskable-icon-512 512 &maskable
+    END
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+
+      /* Drawn at 512px, then scaled to ?size. */
+      .icon {
+        position: relative;
+        width: 512px;
+        height: 512px;
+        overflow: hidden;
+
+        /* cyan-600, teal-700, blue-900 */
+        background: linear-gradient(
+          to bottom,
+          oklch(60.9% 0.126 221.723),
+          oklch(51.1% 0.096 186.391),
+          oklch(37.9% 0.146 265.522)
+        );
+      }
+
+      .sun-glow {
+        position: absolute;
+        top: -150px;
+        right: -150px;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+
+        /* amber-300 at 60% */
+        background: oklch(87.9% 0.169 91.605 / 60%);
+        filter: blur(70px);
+      }
+
+      .ship {
+        position: absolute;
+        left: 210px;
+        top: 158px;
+        font-size: 305px;
+        line-height: 1;
+      }
+
+      .maskable .ship {
+        left: 150px;
+        top: 125px;
+        font-size: 320px;
+      }
+
+      /* Higher, so more of the waves show inside the circle. */
+      .maskable svg {
+        height: 180px;
+      }
+
+      svg {
+        position: absolute;
+        inset: auto 0 0;
+        width: 100%;
+        height: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icon">
+      <div class="sun-glow"></div>
+      <div class="ship">🛳️</div>
+
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <!-- cyan-300, teal-200 and amber-100, like the page -->
+        <path
+          fill="oklch(86.5% 0.127 207.078 / 30%)"
+          d="M0,64 C240,128 480,0 720,48 C960,96 1200,16 1440,64 L1440,160 L0,160 Z"
+        />
+        <path
+          fill="oklch(91% 0.096 180.426 / 30%)"
+          d="M0,112 C240,64 480,144 720,104 C960,64 1200,136 1440,96 L1440,160 L0,160 Z"
+        />
+        <path
+          fill="oklch(96.2% 0.059 95.617 / 80%)"
+          d="M0,144 C360,120 720,160 1080,136 C1260,124 1380,140 1440,136 L1440,160 L0,160 Z"
+        />
+      </svg>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const icon = document.querySelector('.icon');
+      icon.classList.toggle('maskable', params.has('maskable'));
+      icon.style.zoom = Number(params.get('size') || 512) / 512;
+    </script>
+  </body>
+</html>

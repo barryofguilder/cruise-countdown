@@ -22,6 +22,41 @@ if (`${window.location.pathname}/` === config.rootURL) {
   );
 }
 
+// Save the app on the phone so it opens offline. See lib/service-worker.js.
+// Only the production build has a service worker.
+if (config.environment === 'production' && 'serviceWorker' in navigator) {
+  // A new deploy's service worker takes over the open page. Reload once so
+  // the page shows the new version instead of running the old code. The
+  // first install also takes over, but there's nothing new to show then.
+  if (navigator.serviceWorker.controller) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+  }
+
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${config.rootURL}sw.js`)
+      .then((registration) => {
+        // The browser checks for a new version when the page loads. A home
+        // screen app coming back from the background doesn't reload, so
+        // check then too. Offline, the check fails, which is fine.
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            registration.update().catch(() => {});
+          }
+        });
+      })
+      .catch((error: unknown) => {
+        console.error('Could not set up offline use', error);
+      });
+  });
+}
+
 export default class App extends Application {
   modulePrefix = config.modulePrefix;
   podModulePrefix = config.podModulePrefix;

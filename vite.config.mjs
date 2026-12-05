@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { extensions, classicEmberSupport, ember } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
+import { offline } from './lib/vite-plugin-offline.mjs';
 
 /**
  * Deployment path. See the matching note in config/environment.js, which
@@ -26,5 +27,6 @@ export default defineConfig(({ command, mode, isPreview }) => ({
       babelHelpers: 'runtime',
       extensions,
     }),
+    offline(),
   ],
 }));

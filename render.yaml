@@ -31,3 +31,13 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+    headers:
+      # Render doesn't know this file type and sends it as binary.
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      # Phones check for a new version of the countdown on every visit. See
+      # lib/service-worker.js.
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache

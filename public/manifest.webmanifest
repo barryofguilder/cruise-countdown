@@ -1,0 +1,28 @@
+{
+  "name": "Cruise 2027 Countdown",
+  "short_name": "Cruise 2027",
+  "description": "Counting down to our family cruise. We leave Friday, June 11, 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0092b8",
+  "theme_color": "#0092b8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
